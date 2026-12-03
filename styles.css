@@ -7,12 +7,27 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid #4874a4; outline-offset: 4px; }
 .skip-link { position: absolute; z-index: 2; top: -5rem; left: 1rem; background: white; padding: .6rem; }
 .skip-link:focus { top: 1rem; }
+@media screen {
+  html { scroll-padding-top: var(--mast-height, 6rem); }
+  .site-header { position: sticky; top: 0; z-index: 1; background: var(--paper); }
+}
 .mast, nav, .actions, .footer-inner, .social { display: flex; align-items: center; gap: 1.5rem; }
 .mast, .footer-inner { justify-content: space-between; }
 .mast { padding-block: 1.2rem; border-bottom: 1px solid var(--ink); }
 .signature { font: bold 1.65rem var(--serif); letter-spacing: -.055em; }
 .signature span, h1 span { color: var(--red); }
 .mast a { text-decoration: none; color: var(--ink); }
+.mast nav a { position: relative; }
+.mast nav a[aria-current="location"]::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + .12em);
+  bottom: .35em;
+  width: .32em;
+  height: .32em;
+  border-radius: 50%;
+  background: var(--red);
+}
 nav a:hover { text-decoration: underline; }
 nav, .actions, .social { flex-wrap: wrap; }
 .hero { display: grid; align-items: center; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 5.5vw, 5.5rem); }
@@ -60,6 +75,7 @@ footer a { color: #fff6ef; }
 }
 @media (max-width: 580px) {
  .mast, .footer-inner { align-items: flex-start; flex-direction: column; gap: .75rem; }
+ .mast { padding-block: .55rem; gap: .25rem; }
  nav { column-gap: 1rem; row-gap: .4rem; }
  .hero { grid-template-columns: 1fr; gap: 2rem; }
  .portrait { width: min(100%, 22rem); justify-self: center; }
