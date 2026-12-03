@@ -19,7 +19,8 @@ nav, .actions, .social { flex-wrap: wrap; }
 .eyebrow, .date, .software-meta, .awards span, sup { font: .88rem/1.45 "IBM Plex Mono", ui-monospace, monospace; }
 .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .09em; color: var(--red); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
-h1 { font-size: clamp(4.7rem, 9vw, 8.8rem); line-height: .82; letter-spacing: -.075em; margin: .25em 0 .26em; }
+.intro { min-width: 0; container-type: inline-size; }
+h1 { font-size: clamp(1.75rem, 5.8vw, 5rem); font-size: clamp(1.75rem, 13.5cqi, 5rem); line-height: 1.02; letter-spacing: -.06em; white-space: nowrap; margin: .25em 0 .26em; }
 h1 em { font-weight: 400; }
 .bio { max-width: 49ch; font-size: clamp(1.05rem, 1.45vw, 1.22rem); }
 .actions { margin-top: 1.5rem; gap: 1.25rem; font-weight: 550; }
