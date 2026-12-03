@@ -64,3 +64,83 @@ footer a { color: #fff6ef; }
  .portrait { width: min(100%, 22rem); justify-self: center; }
  .timeline article, .awards li { grid-template-columns: 1fr; gap: .4rem; }
 }
+
+/* Keep the expanded section index readable on tablet widths. */
+.mast .signature { flex: none; }
+@media (min-width: 581px) {
+  .mast nav { justify-content: flex-end; }
+}
+
+/* Academic sections */
+.section-note { margin: 1rem 0 0; color: var(--quiet); line-height: 1.5; }
+.courses .course-code, .talk-meta {
+  font: .85rem/1.5 "IBM Plex Mono", ui-monospace, monospace;
+}
+.courses .course-code { color: var(--red); }
+.courses .course-code + p { margin-top: .12rem; }
+.talk-list, .conference-credits ul { list-style: none; padding: 0; margin: 0; }
+.talk-list li { position: relative; padding: 0 0 1.8rem 1.65rem; }
+.talk-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .37rem;
+  box-sizing: border-box;
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  border: 1px solid var(--red);
+  background: var(--paper);
+}
+.talk-list li:first-child::before { background: var(--red); }
+.talk-list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: .25rem;
+  top: 1rem;
+  bottom: -.3rem;
+  border-left: 1px solid var(--line);
+}
+.talk-list li:last-child { padding-bottom: .25rem; }
+.talk-meta { color: var(--red); display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .65rem; margin-bottom: .35rem; }
+.talk-meta span { border-left: 1px solid var(--line); padding-left: .65rem; color: var(--quiet); }
+.talk-list p { margin: .4rem 0 .25rem; color: var(--quiet); }
+.talk-list cite { font-style: normal; }
+.talk-list strong { font-weight: 600; color: var(--ink); }
+.conference-credits { margin-top: 1.6rem; border-block: 1px solid var(--line); }
+.conference-credits summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .85rem .2rem .85rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.conference-credits summary::-webkit-details-marker { display: none; }
+.conference-credits summary::after {
+  content: "";
+  width: .52rem;
+  height: .52rem;
+  flex: none;
+  margin-right: .2rem;
+  border-right: 1.5px solid var(--red);
+  border-bottom: 1.5px solid var(--red);
+  transform: rotate(45deg);
+}
+.conference-credits[open] summary::after { transform: rotate(225deg); }
+.conference-credits summary:hover { color: var(--red); }
+.conference-credits li { padding: .85rem 0; border-top: 1px solid var(--line); }
+.conference-credits p { margin: .15rem 0 0; color: var(--quiet); }
+.skill-list { margin: 0; }
+.skill-list > div { display: grid; grid-template-columns: minmax(9rem, 1fr) 1.7fr; gap: .35rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.skill-list > div:first-child { border-top: 0; padding-top: 0; }
+.skill-list dd { margin: 0; }
+.skill-list dt { font: italic 1.28rem/1.4 var(--serif); color: var(--red); }
+@media (max-width: 580px) {
+  .skill-list > div { grid-template-columns: 1fr; }
+}
+@media print {
+  .conference-credits::details-content { content-visibility: visible; }
+}
