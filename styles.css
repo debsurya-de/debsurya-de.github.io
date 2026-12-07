@@ -42,7 +42,7 @@ h1 em { font-weight: 400; }
 .button { background: var(--ink); color: white; text-decoration: none; padding: .65rem 1.1rem; }
 .button:hover { background: var(--red); }
 .portrait { max-width: 26rem; width: 100%; justify-self: end; border-bottom: .45rem solid var(--red); }
-.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 30% center; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
 h2 { font-size: clamp(2.45rem, 4.5vw, 4.4rem); letter-spacing: -.06em; line-height: 1; margin: 0; }
 h3 { line-height: 1.16; font-size: clamp(1.55rem, 2.2vw, 2.1rem); letter-spacing: -.035em; margin: 0; }
 .research { padding-block: clamp(3rem, 5vw, 5rem); background: #242321; color: #fffaf2; }
