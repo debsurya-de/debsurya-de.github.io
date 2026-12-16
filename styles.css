@@ -170,3 +170,180 @@ footer a { color: #fff6ef; }
 @media print {
   .conference-credits::details-content { content-visibility: visible; }
 }
+
+#books {
+  row-gap: 2.25rem;
+}
+
+#cantor-example {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: 5%;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+}
+
+#cantor-example p { margin: 0; }
+#cantor-example .cantor-source {
+  font: 500 .8rem/1.4 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+#cantor-example .cantor-source a { color: inherit; text-underline-offset: .25em; }
+#cantor-example .cantor-source span { margin-inline: .25rem; }
+#cantor-example h3 {
+  margin: .7rem 0 .95rem;
+  color: var(--ink);
+  font: 400 clamp(1.85rem, 3vw, 2.55rem)/1.08 var(--serif);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+#cantor-example h3 span { color: var(--red); }
+#cantor-example .cantor-figure { grid-column: 2; grid-row: 1 / 3; min-width: 0; }
+#cantor-example .cantor-columns,
+#cantor-example .cantor-row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 4.2rem;
+  column-gap: clamp(.4rem, 1.5vw, 1.25rem);
+  align-items: center;
+}
+#cantor-example .cantor-columns {
+  color: var(--quiet);
+  font: 400 .8rem/1.4 var(--sans);
+  padding-bottom: .5rem;
+}
+#cantor-example .cantor-columns span:last-child,
+#cantor-example .cantor-length { text-align: right; }
+#cantor-example .cantor-row {
+  position: relative;
+  min-height: 2.45rem;
+  font: 400 .88rem/1.3 "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  cursor: pointer;
+}
+#cantor-example .cantor-row input {
+  position: absolute;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+#cantor-example .cantor-row:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
+#cantor-example .cantor-number { padding-left: .15rem; }
+#cantor-example .cantor-row svg {
+  width: 100%;
+  height: 5px;
+  display: block;
+  fill: currentColor;
+  pointer-events: none;
+}
+#cantor-example .cantor-row input:checked ~ span,
+#cantor-example .cantor-row input:checked ~ svg { color: var(--red); }
+#cantor-example .cantor-row input:checked ~ svg { height: 9px; }
+#cantor-example .cantor-row input:checked + .cantor-number::after {
+  content: "";
+  display: inline-block;
+  width: .35rem;
+  height: .35rem;
+  margin-left: .25rem;
+  background: var(--red);
+  border-radius: 50%;
+}
+#cantor-example .cantor-row.is-future svg { opacity: .24; }
+@media (hover: hover) {
+  #cantor-example .cantor-row:hover svg { color: var(--red); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #cantor-example .cantor-row svg { transition: opacity .18s, height .18s, color .18s; }
+  #cantor-example .cantor-row.is-cutting rect {
+    animation: cantor-cut .48s cubic-bezier(.22,.68,.23,1) both;
+    transform-box: fill-box;
+    transform-origin: left;
+  }
+  #cantor-example .cantor-row.is-cutting rect:nth-child(even) { transform-origin: right; }
+  @keyframes cantor-cut {
+    from { transform: scaleX(1.5); }
+    to { transform: scaleX(1); }
+  }
+}
+#cantor-example .cantor-controls {
+  border-top: 1px solid var(--line);
+  margin-top: .7rem;
+  padding-top: .85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .85rem;
+}
+#cantor-example output {
+  font: 400 1.08rem/1.4 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+#cantor-example .cantor-transport:not([hidden]) { display: inline-flex; align-items: center; gap: .45rem; }
+#cantor-example button {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font: 400 1.22rem/1 var(--sans);
+  color: var(--ink);
+  padding: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+}
+#cantor-example .cantor-play {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  font: 500 .9rem/1 var(--sans);
+  width: 5.2rem;
+  border-radius: 3rem;
+}
+#cantor-example button:disabled { opacity: .36; cursor: default; }
+#cantor-example button:enabled:hover { border-color: var(--red); color: var(--red); }
+#cantor-example .cantor-play:hover { background: var(--red); color: var(--paper); }
+#cantor-example .cantor-proof { grid-column: 1; align-self: start; margin-top: .85rem; }
+#cantor-example summary {
+  display: flex;
+  gap: .55rem;
+  align-items: baseline;
+  list-style: none;
+  color: var(--red);
+  font: 500 .95rem/1.45 var(--sans);
+  cursor: pointer;
+  padding: .5rem 0;
+}
+#cantor-example summary::-webkit-details-marker { display: none; }
+#cantor-example summary::before { content: "+"; font: 400 1.15rem/1 var(--sans); }
+#cantor-example details[open] summary::before { content: "−"; }
+#cantor-example .cantor-proof p { margin-top: .65rem; }
+#cantor-example .cantor-proof sup { vertical-align: super; font: italic .72em var(--serif); color: inherit; }
+@media (max-width: 900px) {
+  #cantor-example { grid-template-columns: 1fr; padding-top: 1.5rem; }
+  #cantor-example .cantor-figure { grid-column: 1; grid-row: auto; margin-top: 1.5rem; }
+}
+@media (max-width: 580px) {
+  #cantor-example .cantor-row, #cantor-example .cantor-columns {
+    grid-template-columns: 1.85rem minmax(0, 1fr) 3.35rem;
+    column-gap: .42rem;
+  }
+  #cantor-example .cantor-row { font-size: .8rem; }
+  #cantor-example .cantor-controls { justify-content: center; text-align: center; }
+  #cantor-example output { flex-basis: 100%; }
+}
+@media (pointer: coarse) {
+  #cantor-example .cantor-row, #cantor-example summary { min-height: 44px; }
+  #cantor-example button { min-width: 44px; min-height: 44px; }
+}
+@media print {
+  #cantor-example .cantor-transport:not([hidden]) { display: none; }
+  #cantor-example .cantor-row.is-future svg { opacity: 1; }
+}

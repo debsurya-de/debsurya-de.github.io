@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://debsurya-de.github.io">
   <title>Debsurya De | Applied Mathematics &amp; Statistics</title>
-  <link rel="stylesheet" href="styles.css?v=folio-9">
-  <script src="script.js?v=portfolio-3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=folio-10">
+  <script src="script.js?v=portfolio-4" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -204,6 +204,70 @@
           <p class="paper-links"><a href="books/measure-theory.pdf" type="application/pdf">Read the book (PDF)</a> <span class="book-length">· 399 pages</span></p>
         </div>
       </article>
+      <section id="cantor-example" aria-labelledby="cantor-title">
+        <div class="cantor-intro">
+          <p class="cantor-source">Chapter 4 <span aria-hidden="true">·</span> <a href="books/measure-theory.pdf#page=64" target="_blank" rel="noopener">Page 52</a></p>
+          <h3 id="cantor-title">A large set that weighs <em>nothing</em><span>.</span></h3>
+          <p>Start with the interval [0, 1]. Remove its middle third, keeping both endpoints. Repeat for every interval that remains.</p>
+        </div>
+        <div class="cantor-figure" role="group" aria-label="The first five steps of the Cantor set construction">
+          <div class="cantor-columns" aria-hidden="true">
+            <span>Step</span><span>Surviving intervals</span><span>Length</span>
+          </div>
+          <div class="cantor-steps" role="radiogroup" aria-label="Select a step">
+            <label class="cantor-row">
+              <input type="radio" name="cantor-step" value="0" aria-label="Step 0, total length 1">
+              <span class="cantor-number" aria-hidden="true">0</span>
+              <svg aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none"><rect x="0" width="1" height="1"/></svg>
+              <span class="cantor-length" aria-hidden="true">1</span>
+            </label>
+            <label class="cantor-row">
+              <input type="radio" name="cantor-step" value="1" aria-label="Step 1, total length 2/3">
+              <span class="cantor-number" aria-hidden="true">1</span>
+              <svg aria-hidden="true" viewBox="0 0 3 1" preserveAspectRatio="none"><rect x="0" width="1" height="1"/><rect x="2" width="1" height="1"/></svg>
+              <span class="cantor-length" aria-hidden="true">2/3</span>
+            </label>
+            <label class="cantor-row">
+              <input type="radio" name="cantor-step" value="2" aria-label="Step 2, total length 4/9">
+              <span class="cantor-number" aria-hidden="true">2</span>
+              <svg aria-hidden="true" viewBox="0 0 9 1" preserveAspectRatio="none"><rect x="0" width="1" height="1"/><rect x="2" width="1" height="1"/><rect x="6" width="1" height="1"/><rect x="8" width="1" height="1"/></svg>
+              <span class="cantor-length" aria-hidden="true">4/9</span>
+            </label>
+            <label class="cantor-row">
+              <input type="radio" name="cantor-step" value="3" aria-label="Step 3, total length 8/27" checked>
+              <span class="cantor-number" aria-hidden="true">3</span>
+              <svg aria-hidden="true" viewBox="0 0 27 1" preserveAspectRatio="none"><rect x="0" width="1" height="1"/><rect x="2" width="1" height="1"/><rect x="6" width="1" height="1"/><rect x="8" width="1" height="1"/><rect x="18" width="1" height="1"/><rect x="20" width="1" height="1"/><rect x="24" width="1" height="1"/><rect x="26" width="1" height="1"/></svg>
+              <span class="cantor-length" aria-hidden="true">8/27</span>
+            </label>
+            <label class="cantor-row is-future">
+              <input type="radio" name="cantor-step" value="4" aria-label="Step 4, total length 16/81">
+              <span class="cantor-number" aria-hidden="true">4</span>
+              <svg aria-hidden="true" viewBox="0 0 81 1" preserveAspectRatio="none"><rect x="0" width="1" height="1"/><rect x="2" width="1" height="1"/><rect x="6" width="1" height="1"/><rect x="8" width="1" height="1"/><rect x="18" width="1" height="1"/><rect x="20" width="1" height="1"/><rect x="24" width="1" height="1"/><rect x="26" width="1" height="1"/><rect x="54" width="1" height="1"/><rect x="56" width="1" height="1"/><rect x="60" width="1" height="1"/><rect x="62" width="1" height="1"/><rect x="72" width="1" height="1"/><rect x="74" width="1" height="1"/><rect x="78" width="1" height="1"/><rect x="80" width="1" height="1"/></svg>
+              <span class="cantor-length" aria-hidden="true">16/81</span>
+            </label>
+            <label class="cantor-row is-future">
+              <input type="radio" name="cantor-step" value="5" aria-label="Step 5, total length 32/243">
+              <span class="cantor-number" aria-hidden="true">5</span>
+              <svg aria-hidden="true" viewBox="0 0 243 1" preserveAspectRatio="none"><rect x="0" width="1" height="1"/><rect x="2" width="1" height="1"/><rect x="6" width="1" height="1"/><rect x="8" width="1" height="1"/><rect x="18" width="1" height="1"/><rect x="20" width="1" height="1"/><rect x="24" width="1" height="1"/><rect x="26" width="1" height="1"/><rect x="54" width="1" height="1"/><rect x="56" width="1" height="1"/><rect x="60" width="1" height="1"/><rect x="62" width="1" height="1"/><rect x="72" width="1" height="1"/><rect x="74" width="1" height="1"/><rect x="78" width="1" height="1"/><rect x="80" width="1" height="1"/><rect x="162" width="1" height="1"/><rect x="164" width="1" height="1"/><rect x="168" width="1" height="1"/><rect x="170" width="1" height="1"/><rect x="180" width="1" height="1"/><rect x="182" width="1" height="1"/><rect x="186" width="1" height="1"/><rect x="188" width="1" height="1"/><rect x="216" width="1" height="1"/><rect x="218" width="1" height="1"/><rect x="222" width="1" height="1"/><rect x="224" width="1" height="1"/><rect x="234" width="1" height="1"/><rect x="236" width="1" height="1"/><rect x="240" width="1" height="1"/><rect x="242" width="1" height="1"/></svg>
+              <span class="cantor-length" aria-hidden="true">32/243</span>
+            </label>
+          </div>
+          <div class="cantor-controls">
+            <output aria-live="polite" aria-atomic="true">8 intervals · 29.63% of the original length</output>
+            <div class="cantor-transport" role="group" aria-label="Step controls" hidden>
+              <button type="button" class="cantor-prev" aria-label="Previous step">←</button>
+              <button type="button" class="cantor-play">Play</button>
+              <button type="button" class="cantor-next" aria-label="Next step">→</button>
+            </div>
+          </div>
+        </div>
+        <details class="cantor-proof">
+          <summary>What survives in the limit?</summary>
+          <p>Each step doubles the number of intervals but keeps only two thirds of their total length. After <i>n</i> steps, the length is (2/3)<sup>n</sup>. The Cantor set lies inside every one of these covers, so its length is zero.</p>
+          <p>Now follow a single path. At each split, choose the left or the right interval. These nested closed intervals shrink to one point. Two paths that part ways lead to different points. Since there are uncountably many infinite sequences of left and right choices, the Cantor set has uncountably many points.</p>
+        </details>
+      </section>
+
     </section>
 
     <section class="container section" id="skills" aria-labelledby="skills-title">
