@@ -14,13 +14,13 @@
 @font-face {
   font-family: "Inter";
   src: url("fonts/Inter.woff") format("woff");
-  font-weight: 400 500;
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url("fonts/Inter-Bold.woff") format("woff");
-  font-weight: 550 800;
+  src: url("fonts/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
   font-display: swap;
 }
 * { box-sizing: border-box; }
@@ -283,7 +283,7 @@ h2 {
 }
 h3 {
   font-size: 1.215rem;
-  font-weight: 550;
+  font-weight: 500;
   line-height: 1.35;
   letter-spacing: -.027em;
   text-wrap: pretty;
@@ -311,7 +311,7 @@ h3 a:hover { color: var(--red); }
   color: var(--quiet);
   text-wrap: pretty;
 }
-strong { color: var(--ink); font-weight: 600; }
+strong { color: var(--ink); font-weight: 500; }
 .date { justify-self: end; white-space: nowrap; }
 .publication { scroll-margin-top: 2rem; }
 .publication + .publication { margin-top: 2.1rem; }
