@@ -30,6 +30,37 @@ const sections = Array.from(navigation.querySelectorAll('a[href^="#"]'), link =>
   section: document.getElementById(link.hash.slice(1))
 })).filter(item => item.section);
 
+// On small screens, the links work as a disclosure. Without JS they stay visible.
+const menuToggle = header.querySelector('.menu-toggle');
+const narrowScreen = window.matchMedia('(max-width: 47rem)');
+menuToggle.hidden = false;
+
+function setMenu(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  if (open) positionDot();
+}
+
+menuToggle.addEventListener('click', () => {
+  setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+});
+navigation.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+function closeOutsideMenu(event) {
+  if (!menuToggle.contains(event.target) && !navigation.contains(event.target)) {
+    setMenu(false);
+  }
+}
+document.addEventListener('pointerdown', closeOutsideMenu);
+document.addEventListener('focusin', closeOutsideMenu);
+narrowScreen.addEventListener('change', () => setMenu(false));
+
 let currentLink = null;
 let frame = 0;
 
@@ -37,7 +68,7 @@ function positionDot() {
   navigation.classList.toggle('has-current', Boolean(currentLink));
   if (!currentLink) return;
   const x = currentLink.offsetLeft + currentLink.offsetWidth;
-  const y = currentLink.offsetTop + currentLink.offsetHeight;
+  const y = currentLink.offsetTop + currentLink.offsetHeight / 2;
   navigation.style.setProperty('--dot-x', x + 'px');
   navigation.style.setProperty('--dot-y', y + 'px');
 }
