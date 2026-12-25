@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluating a risk score with three outcomes | Debsurya De</title>
+  <meta name="description" content="An interactive example of ranking three ordered outcomes using EHUM, with R code and results from a study of swallowing difficulty after radiation therapy.">
+  <meta name="author" content="Debsurya De">
+  <meta name="theme-color" content="#fcfbf9">
+  <link rel="canonical" href="https://debsurya-de.github.io/risk-ranking.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Evaluating a risk score with three outcomes | Debsurya De">
+  <meta property="og:description" content="An interactive example of ranking three ordered outcomes using EHUM, with R code and results from a study of swallowing difficulty after radiation therapy.">
+  <meta property="og:url" content="https://debsurya-de.github.io/risk-ranking.html">
+  <meta property="og:image" content="https://debsurya-de.github.io/social-card.png">
+  <meta property="og:image:alt" content="Debsurya De, Applied Mathematics and Statistics at Johns Hopkins University">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://debsurya-de.github.io/risk-ranking.html#article",
+  "url": "https://debsurya-de.github.io/risk-ranking.html",
+  "mainEntityOfPage": "https://debsurya-de.github.io/risk-ranking.html",
+  "headline": "How well does a risk score rank three outcomes?",
+  "description": "An interactive example of ranking three ordered outcomes using EHUM, with R code and results from a study of swallowing difficulty after radiation therapy.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://debsurya-de.github.io/#person",
+    "name": "Debsurya De",
+    "url": "https://debsurya-de.github.io/"
+  },
+  "inLanguage": "en",
+  "about": [
+    "Ordinal classification",
+    "Predictive modeling",
+    "Biostatistics",
+    "Numerical optimization"
+  ],
+  "citation": "https://doi.org/10.1186/s12859-022-04953-y",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Debsurya De",
+    "url": "https://debsurya-de.github.io/"
+  },
+  "datePublished": "2026-12-25"
+}
+  </script>
+  <script>
+    // Apply the saved palette before the first paint.
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {
+      // Private browsing can disable storage.
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=folio-16">
+  <script src="script.js?v=portfolio-7" defer></script>
+  <style>
+    main.container { width:min(42rem,88%); padding-block:clamp(2.5rem,6vw,5rem); }
+    .byline { font-size:.92rem; color:var(--quiet); }
+    h1 { margin:.35em 0 .45em; white-space:normal; font-size:clamp(2.3rem,5.1vw,4.1rem); text-wrap:balance; line-height:1.06; }
+    .lead { font-size:1.16rem; letter-spacing:-.02em; }
+    section { padding-top:2.5rem; }
+    h2 { font-size:clamp(1.8rem,4vw,2.35rem); }
+    p + p, h2 + p, figure, pre, details { margin-top:1rem; }
+    p { line-height:1.66; text-wrap:pretty; }
+    figure { margin-inline:0; padding:1.25rem 0; border-block:1px solid var(--line); }
+    .group { display:grid; grid-template-columns:5.6rem 1fr; align-items:center; padding:.7rem 0; gap:1rem; font-size:.95rem; }
+    .rail { height:1px; background:var(--line); position:relative; margin:0 .8rem; }
+    .rail b { position:absolute; left:var(--pos); top:0; transform:translate(-50%,-50%); text-align:center; font-size:.85rem; line-height:2rem; font-weight:500; width:2rem; border-radius:100%; font-variant-numeric:tabular-nums; background:var(--paper); border:1px solid var(--quiet); }
+    .rail #point { color:var(--paper); background:var(--red); border-color:var(--red); }
+    .control { margin-top:1.3rem; display:grid; grid-template-columns:auto minmax(5rem,1fr); gap:1rem; align-items:center; font-size:.9rem; }
+    input { margin:0; width:100%; accent-color:var(--red); min-height:2rem; }
+    output { display:block; font-size:1.16rem; margin:.7rem 0 .2rem; font-variant-numeric:tabular-nums; }
+    figcaption, .note { font-size:.92rem; color:var(--quiet); }
+    code { font-size:.91rem; }
+    pre { border-left:2px solid var(--red); padding-left:1em; overflow:auto; line-height:1.6; }
+    summary { color:var(--red); cursor:pointer; }
+    table { width:100%; border-collapse:collapse; margin-top:1rem; font-variant-numeric: tabular-nums; }
+    th,td { border-bottom:1px solid var(--line); text-align:right; padding:.6em .2em; }
+    th { font-weight:500; }
+    th:first-child,td:first-child { text-align:left; }
+    @media (max-width:28rem) { .group {grid-template-columns:4.25rem 1fr; gap:.45rem} .control {grid-template-columns:1fr;gap:.25rem} table {font-size:.89rem} }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container mast">
+      <a class="signature" href="/" aria-label="Debsurya De, home">D<span>.</span></a>
+      <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="/">Home</a><a href="#example">Example</a><a href="#study">Study</a><a href="#code">R code</a>
+      </nav>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden></button>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <article>
+      <p class="byline"><a href="/" rel="author">Debsurya De</a> · Applied Mathematics and Statistics · Johns Hopkins University</p>
+      <h1>How well does a risk score rank three outcomes?</h1>
+      <p class="lead">Suppose an insurer wants to rank claims by severity. A model might easily separate small claims from large ones. Where does it put the claims in the middle?</p>
+      <section id="example">
+        <h2>Try six scores</h2>
+        <p>Pick one claim from each severity group. Count a success if the three scores increase strictly from low to medium to high. The fraction of successful triples is the empirical hypervolume under the manifold (EHUM). It extends the ranking idea behind the area under the ROC curve to ordered groups.</p>
+        <figure>
+          <div class="group"><span>Low</span><div class="rail"><b style="--pos:0%">1</b><b style="--pos:40%">3</b></div></div>
+          <div class="group"><span>Medium</span><div class="rail"><b style="--pos:20%">2</b><b id="point" style="--pos:80%">5</b></div></div>
+          <div class="group"><span>High</span><div class="rail"><b style="--pos:60%">4</b><b style="--pos:100%">6</b></div></div>
+          <div class="control" id="control" hidden>
+            <label for="score">Second medium score</label>
+            <input type="range" id="score" min="3" max="6" step="0.5" value="5">
+          </div>
+          <output id="result" for="score" aria-live="polite">4 of 8 triples in order · EHUM 0.500</output>
+          <figcaption>Illustrative scores only. A tie counts as a miss in this example.</figcaption>
+        </figure>
+        <p>With a medium score of 5, a high score of 4 falls on the wrong side. Change 5 to 3.5 and both high scores now rank above it. The fraction rises from 4/8 to 6/8, even though the low and high groups never moved.</p>
+        <p>For three independent scores from the same continuous distribution, all six orderings are equally likely. That makes the chance benchmark 1/6. A score can rank cases well and still give poor estimates of loss amounts or probabilities.</p>
+      </section>
+      <section id="study">
+        <h2>From nine measurements to one score</h2>
+        <p>In our <a href="https://doi.org/10.1186/s12859-022-04953-y">BMC Bioinformatics paper</a>, the three groups represented levels of swallowing difficulty after radiation therapy. Our team screened 13 radiation dose measurements for redundancy and combined the remaining nine into one weighted score.</p>
+        <p>Multiplying every weight by the same positive number leaves the ranking unchanged. We could therefore restrict the weights to a unit sphere. I co-developed <a href="/#scor">SCOR</a>, an R package that searches this sphere without needing derivatives. That matters because a small change in the weights can leave every ranking unchanged.</p>
+        <p>Here are the in-sample results for three methods using the same fitting criterion, the upper and lower bounds approach (ULBA).</p>
+        <table aria-label="In-sample ranking comparison from Table 2">
+          <thead><tr><th scope="col">Method</th><th scope="col">EHUM</th><th scope="col">Youden’s index</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SCOR</th><td>0.419</td><td>0.471</td></tr>
+            <tr><th scope="row">Step-down</th><td>0.399</td><td>0.408</td></tr>
+            <tr><th scope="row">Nelder–Mead</th><td>0.341</td><td>0.334</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Source · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9583504/">Das et al. (2022), Table 2</a>. EHUM measures ordering. Youden’s index summarizes separation at selected cutoffs. These estimates use the study sample. Performance on new cases would need independent evaluation.</p>
+      </section>
+      <section id="code">
+        <h2>Reproduce the example in R</h2>
+        <p>This small calculation checks all eight triples directly. Change the second medium score to compare the two rankings.</p>
+        <pre><code>ehum &lt;- function(m) {
+  x &lt;- expand.grid(low = c(1, 3),
+                   medium = c(2, m),
+                   high = c(4, 6))
+  with(x, mean(low &lt; medium &amp; medium &lt; high))
+}
+
+ehum(5)    # 0.50
+ehum(3.5)  # 0.75</code></pre>
+        <p>For larger datasets, the <a href="https://github.com/debsurya-de/SCOR#biomarker-example">SCOR example on GitHub</a> uses the package’s ranking function with a separate, bundled dataset.</p>
+      </section>
+    </article>
+  </main>
+  <footer><div class="container footer-inner">
+    <p>© <span id="year"></span> Debsurya De</p>
+    <div class="social"><a href="/#publications">Publications</a><a href="/#software">Software</a><a href="mailto:dde4@jhu.edu">Email</a></div>
+  </div></footer>
+  <script>
+    const score = document.getElementById('score');
+    const point = document.getElementById('point');
+    const result = document.getElementById('result');
+    function showRanking() {
+      const m = Number(score.value);
+      let hits = 0;
+      for (const low of [1, 3]) {
+        for (const mid of [2, m]) {
+          for (const high of [4, 6]) {
+            if (low < mid && mid < high) hits++;
+          }
+        }
+      }
+      point.textContent = String(m);
+      point.style.setProperty('--pos', ((m - 1) * 20) + '%');
+      result.textContent = hits + ' of 8 triples in order · EHUM ' + (hits / 8).toFixed(3);
+    }
+    score.addEventListener('input', showRanking);
+    document.getElementById('control').hidden = false;
+    showRanking();
+  </script>
+</body>
+</html>
