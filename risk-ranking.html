@@ -99,7 +99,7 @@
   </header>
   <main class="container" id="main">
     <article>
-      <p class="byline"><a href="/" rel="author">Debsurya De</a> · Applied Mathematics and Statistics · Johns Hopkins University</p>
+      <p class="byline"><a href="/" rel="author">Debsurya De</a> · Johns Hopkins University</p>
       <h1>How well does a risk score rank three outcomes?</h1>
       <p class="lead">Say I give you a model which ranks every large insurance claim above every small one. How good is the model?</p>
       <p>Now suppose it ranks every medium claim above the large ones as well.</p>
@@ -148,10 +148,14 @@
         <h2>Reproduce the example in R</h2>
         <p>For six claims, you can actually write down all eight possibilities. Here’s how I’d do it in R.</p>
         <pre><code>ehum &lt;- function(m) {
-  x &lt;- expand.grid(low = c(1, 3),
-                   medium = c(2, m),
-                   high = c(4, 6))
-  with(x, mean(low &lt; medium &amp; medium &lt; high))
+  x &lt;- expand.grid(
+    low = c(1, 3),
+    mid = c(2, m),
+    high = c(4, 6)
+  )
+  with(x, mean(
+    low &lt; mid &amp; mid &lt; high
+  ))
 }
 
 ehum(5)    # 0.50
