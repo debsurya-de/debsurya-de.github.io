@@ -101,10 +101,14 @@
     <article>
       <p class="byline"><a href="/" rel="author">Debsurya De</a> · Applied Mathematics and Statistics · Johns Hopkins University</p>
       <h1>How well does a risk score rank three outcomes?</h1>
-      <p class="lead">Suppose an insurer wants to rank claims by severity. A model might easily separate small claims from large ones. Where does it put the claims in the middle?</p>
+      <p class="lead">Say I give you a model which ranks every large insurance claim above every small one. How good is the model?</p>
+      <p>Now suppose it ranks every medium claim above the large ones as well.</p>
+      <p>See the problem?</p>
+      <p>I find this interesting because if you just compared the two extreme groups, you’d think the model did a perfect job. You could get that part right and still get every single triple wrong.</p>
       <section id="example">
-        <h2>Try six scores</h2>
-        <p>Pick one claim from each severity group. Count a success if the three scores increase strictly from low to medium to high. The fraction of successful triples is the empirical hypervolume under the manifold (EHUM). It extends the ranking idea behind the area under the ROC curve to ordered groups.</p>
+        <h2>Let’s take a small example</h2>
+        <p>There’s two claims in each group here. Pick one from each. You can do this in 2 × 2 × 2 = 8 ways.</p>
+        <p>How many times do you get a low score followed by a higher one and then an even higher one?</p>
         <figure>
           <div class="group"><span>Low</span><div class="rail"><b style="--pos:0%">1</b><b style="--pos:40%">3</b></div></div>
           <div class="group"><span>Medium</span><div class="rail"><b style="--pos:20%">2</b><b id="point" style="--pos:80%">5</b></div></div>
@@ -116,14 +120,20 @@
           <output id="result" for="score" aria-live="polite">4 of 8 triples in order · EHUM 0.500</output>
           <figcaption>Illustrative scores only. A tie counts as a miss in this example.</figcaption>
         </figure>
-        <p>With a medium score of 5, a high score of 4 falls on the wrong side. Change 5 to 3.5 and both high scores now rank above it. The fraction rises from 4/8 to 6/8, even though the low and high groups never moved.</p>
-        <p>For three independent scores from the same continuous distribution, all six orderings are equally likely. That makes the chance benchmark 1/6. A score can rank cases well and still give poor estimates of loss amounts or probabilities.</p>
+        <p>Start with 5. I get 4 out of 8. Now move it to 3.5. I get 6 out of 8.</p>
+        <p>Why exactly two more?</p>
+        <p>Take the high claim with score 4. Earlier, both (1, 5, 4) and (3, 5, 4) were out of order. Replace 5 by 3.5 and both work. Thats it. Nothing else changed the count.</p>
+        <p>Divide the count by 8 and you get the empirical hypervolume under the manifold (EHUM). If you’re familiar with the area under the ROC curve, the idea is similar. Here we’re ranking three observations at a time.</p>
+        <p>What would you expect to get by chance? If the three scores are independent and come from the same continuous distribution, all 3! orderings are equally likely. Only one works. So you get 1/6.</p>
+        <p>Note that you still have no idea how much any of these claims will cost. You’ve only checked the order.</p>
       </section>
       <section id="study">
-        <h2>From nine measurements to one score</h2>
-        <p>In our <a href="https://doi.org/10.1186/s12859-022-04953-y">BMC Bioinformatics paper</a>, the three groups represented levels of swallowing difficulty after radiation therapy. Our team screened 13 radiation dose measurements for redundancy and combined the remaining nine into one weighted score.</p>
-        <p>Multiplying every weight by the same positive number leaves the ranking unchanged. We could therefore restrict the weights to a unit sphere. I co-developed <a href="/#scor">SCOR</a>, an R package that searches this sphere without needing derivatives. That matters because a small change in the weights can leave every ranking unchanged.</p>
-        <p>Here are the in-sample results for three methods using the same fitting criterion, the upper and lower bounds approach (ULBA).</p>
+        <h2>Where did this come up in my work?</h2>
+        <p>I made up the insurance example. In our <a href="https://doi.org/10.1186/s12859-022-04953-y">paper</a>, we had three groups of patients based on how much difficulty they had swallowing after radiation therapy. We started with 13 dose measurements. After removing four that were highly correlated with others, we were left with nine.</p>
+        <p>Now the question was how do we combine these nine numbers into one score so that it ranks the three groups well?</p>
+        <p>Suppose I double all nine weights. Every score doubles. What happens to the ranking? Absolutely nothing.</p>
+        <p>So we could restrict ourselves to weights whose squares add up to one. Geometrically, that’s a unit sphere. Small changes in the weights often leave the rankings exactly where they were, which makes derivatives less useful here. Priyam Das and I wrote the code for <a href="/#scor">SCOR</a> to search the sphere without using derivatives.</p>
+        <p>Here’s how three methods did on the study sample when we used the same fitting criterion, the upper and lower bounds approach (ULBA).</p>
         <table aria-label="In-sample ranking comparison from Table 2">
           <thead><tr><th scope="col">Method</th><th scope="col">EHUM</th><th scope="col">Youden’s index</th></tr></thead>
           <tbody>
@@ -132,11 +142,11 @@
             <tr><th scope="row">Nelder–Mead</th><td>0.341</td><td>0.334</td></tr>
           </tbody>
         </table>
-        <p class="note">Source · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9583504/">Das et al. (2022), Table 2</a>. EHUM measures ordering. Youden’s index summarizes separation at selected cutoffs. These estimates use the study sample. Performance on new cases would need independent evaluation.</p>
+        <p class="note">Source · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9583504/">Das et al. (2022), Table 2</a>. EHUM measures ordering. Youden’s index summarizes separation at selected cutoffs. We’d need independent data to see how well these results carry over to new patients.</p>
       </section>
       <section id="code">
         <h2>Reproduce the example in R</h2>
-        <p>This small calculation checks all eight triples directly. Change the second medium score to compare the two rankings.</p>
+        <p>For six claims, you can actually write down all eight possibilities. Here’s how I’d do it in R.</p>
         <pre><code>ehum &lt;- function(m) {
   x &lt;- expand.grid(low = c(1, 3),
                    medium = c(2, m),
@@ -146,7 +156,7 @@
 
 ehum(5)    # 0.50
 ehum(3.5)  # 0.75</code></pre>
-        <p>For larger datasets, the <a href="https://github.com/debsurya-de/SCOR#biomarker-example">SCOR example on GitHub</a> uses the package’s ranking function with a separate, bundled dataset.</p>
+        <p>If you want to try this on more than six observations, the <a href="https://github.com/debsurya-de/SCOR#biomarker-example">example on GitHub</a> uses a different dataset that comes with the R package.</p>
       </section>
     </article>
   </main>
